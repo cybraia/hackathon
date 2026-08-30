@@ -27,7 +27,11 @@ export function buildAgentSpec() {
       {
         name: gmailConnector,
         enableTools: ["@all"],
-        requireApprovalForTools: ["@write", "@destructive"],
+        // "gmail_send_email" is pinned explicitly, not just via @write/@destructive:
+        // this send is the one irreversible action the whole demo hinges on, so it
+        // must pause for approval even if the connector's own tool annotations
+        // don't mark it write/destructive as expected.
+        requireApprovalForTools: ["@write", "@destructive", "gmail_send_email"],
       },
     ],
     skills: [{ name: "pr-review-notify" }],
